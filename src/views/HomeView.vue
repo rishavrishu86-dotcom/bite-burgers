@@ -48,7 +48,9 @@ useGsap(() => {
   }
 
   /* ---------- HERO ---------- */
-  const heroTl = gsap.timeline({ delay: introDelay(1.2) })
+  // if the page loads already scrolled (reload mid-page), skip the intro
+  const skipIntro = window.scrollY > window.innerHeight * 0.4
+  const heroTl = gsap.timeline({ delay: skipIntro ? 0 : introDelay(1.2) })
   heroTl
     .from(q('.big-text'), { yPercent: 115, duration: 1.1, ease: 'power4.out' })
     .from(q('.hero-burger'), { y: -700, rotate: -20, ease: 'bounce.out', duration: 1.3 }, '-=0.55')
@@ -64,12 +66,14 @@ useGsap(() => {
         ease: 'sine.inOut',
       })
     })
+  if (skipIntro) heroTl.progress(1)
 
-  // only the burger drifts down on scroll — the headline stays put
+  // only the burger drifts down on scroll — the headline stays put.
+  // tight scrub so fast flicks can't leave the burger visibly lagging.
   gsap.to(q('.hero-burger'), {
     yPercent: 40,
     ease: 'none',
-    scrollTrigger: { trigger: q('.hero')[0], start: 'top top', end: 'bottom top', scrub: 1 },
+    scrollTrigger: { trigger: q('.hero')[0], start: 'top top', end: 'bottom top', scrub: 0.4 },
   })
 
   /* ---------- section headings pop on scroll ---------- */
