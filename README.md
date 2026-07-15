@@ -1,5 +1,7 @@
 # BITE 🍔 — Animated Burger Brand Site
 
+**Live: [bite-burgers.vercel.app](https://bite-burgers.vercel.app)**
+
 A high-animation restaurant landing site built with **Vue 3 + Vite + GSAP + Lenis**, created as a front-end animation study. Design inspired by the CRAV concept site by Anyflow Agency — rebuilt from scratch in Vue as a practice/portfolio project.
 
 ## Highlights
