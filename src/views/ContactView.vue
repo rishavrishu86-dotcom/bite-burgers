@@ -69,7 +69,7 @@ useGsap(() => {
           </button>
         </form>
 
-        <img class="selfie" src="/img/burgerselfie.png" alt="Burger selfie" />
+        <img class="selfie" src="/img/burgerselfie.webp" alt="Burger selfie" />
       </div>
     </section>
 

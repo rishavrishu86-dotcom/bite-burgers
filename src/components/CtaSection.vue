@@ -41,7 +41,7 @@ useGsap(() => {
     <div class="cta-grid">
       <StickerPeel
         class="burger-boy"
-        src="/img/burger-boy.png"
+        src="/img/burger-boy.webp"
         alt="Happy customer with a BITE burger"
       />
 

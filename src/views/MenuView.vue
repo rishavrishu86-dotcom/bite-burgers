@@ -8,12 +8,12 @@ const root = ref(null)
 const { add, state } = useCart()
 
 const burgers = [
-  { id: 1, name: 'Classic Burger', price: 16, img: '/img/1b.png', time: '10–12 min', bun: 'Brioche', patty: 'Beef', spice: 'Mild', kcal: 720, protein: '32g' },
-  { id: 2, name: 'Spicy Jalapeño Burger', price: 18, img: '/img/2b.png', time: '12–14 min', bun: 'Brioche', patty: 'Beef', spice: 'Hot', kcal: 810, protein: '34g' },
-  { id: 3, name: 'Bacon Cheese Burger', price: 21, img: '/img/3b.png', time: '12–15 min', bun: 'Brioche', patty: 'Beef', spice: 'Mild', kcal: 900, protein: '37g' },
-  { id: 4, name: 'Veggie Delight Burger', price: 15, img: '/img/4b.png', time: '10–12 min', bun: 'Sesame', patty: 'Veggie', spice: 'Mild', kcal: 620, protein: '17g' },
-  { id: 5, name: 'BBQ Ranch Burger', price: 19, img: '/img/5b.png', time: '12–14 min', bun: 'Brioche', patty: 'Beef', spice: 'Medium', kcal: 870, protein: '36g' },
-  { id: 6, name: 'Mushroom Swiss Burger', price: 20, img: '/img/6b.png', time: '12–14 min', bun: 'Brioche', patty: 'Beef', spice: 'Mild', kcal: 830, protein: '33g' },
+  { id: 1, name: 'Classic Burger', price: 16, img: '/img/1b.webp', time: '10–12 min', bun: 'Brioche', patty: 'Beef', spice: 'Mild', kcal: 720, protein: '32g' },
+  { id: 2, name: 'Spicy Jalapeño Burger', price: 18, img: '/img/2b.webp', time: '12–14 min', bun: 'Brioche', patty: 'Beef', spice: 'Hot', kcal: 810, protein: '34g' },
+  { id: 3, name: 'Bacon Cheese Burger', price: 21, img: '/img/3b.webp', time: '12–15 min', bun: 'Brioche', patty: 'Beef', spice: 'Mild', kcal: 900, protein: '37g' },
+  { id: 4, name: 'Veggie Delight Burger', price: 15, img: '/img/4b.webp', time: '10–12 min', bun: 'Sesame', patty: 'Veggie', spice: 'Mild', kcal: 620, protein: '17g' },
+  { id: 5, name: 'BBQ Ranch Burger', price: 19, img: '/img/5b.webp', time: '12–14 min', bun: 'Brioche', patty: 'Beef', spice: 'Medium', kcal: 870, protein: '36g' },
+  { id: 6, name: 'Mushroom Swiss Burger', price: 20, img: '/img/6b.webp', time: '12–14 min', bun: 'Brioche', patty: 'Beef', spice: 'Mild', kcal: 830, protein: '33g' },
 ]
 
 function addToCart(b) {

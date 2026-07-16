@@ -305,7 +305,7 @@ useGsap(() => {
       </div>
 
       <div class="photo-grid-wrap">
-        <img class="selfie-sticker" src="/img/burgerselfie.png" alt="" aria-hidden="true" />
+        <img class="selfie-sticker" src="/img/burgerselfie.webp" alt="" aria-hidden="true" />
         <div class="photo-grid">
           <div class="grid-photo" style="--rot: 5deg"><img src="/img/about-1.webp" alt="Chef smashing a patty" /></div>
           <div class="grid-photo" style="--rot: -5deg"><img src="/img/about-2.webp" alt="Melted cheese close-up" /></div>
@@ -390,7 +390,7 @@ useGsap(() => {
           />
         </svg>
 
-        <img class="plane" src="/img/plane.png" alt="" aria-hidden="true" />
+        <img class="plane" src="/img/plane.webp" alt="" aria-hidden="true" />
 
         <div class="ta-head">
           <p class="tilt-label" style="--tilt: -7deg">TAKE AWAY</p>
