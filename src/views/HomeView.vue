@@ -80,6 +80,9 @@ useGsap(() => {
     { yPercent: -50 },
     {
       yPercent: () => {
+        // phones: burger is small relative to the screen — a pinned burger
+        // would hover over the notes and next section, so just drift gently
+        if (window.innerWidth <= 820) return 0
         const heroH = q('.hero')[0].offsetHeight
         const burgerH = Math.max(q('.hero-burger')[0].offsetHeight, 300)
         return -50 + (heroH / burgerH) * 100
@@ -111,12 +114,12 @@ useGsap(() => {
 
   /* ---------- TOP CLASSIC photo grid ---------- */
   gsap.from(q('.grid-photo'), {
-    y: 120,
+    y: 50,
     opacity: 0,
     stagger: 0.12,
     duration: 0.8,
     ease: 'power3.out',
-    scrollTrigger: { trigger: q('.photo-grid')[0], start: 'top 85%' },
+    scrollTrigger: { trigger: q('.photo-grid')[0], start: 'top 90%' },
   })
   gsap.from(q('.selfie-sticker'), {
     scale: 0,
