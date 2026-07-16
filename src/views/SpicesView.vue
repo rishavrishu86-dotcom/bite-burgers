@@ -66,7 +66,7 @@ useGsap(() => {
     <section class="farm">
       <div class="farm-grid">
         <div class="farm-img-wrap">
-          <img class="farm-img" src="/img/farmtobite.webp" alt="From farm to bite" />
+          <img class="farm-img" src="/img/farmtobite.webp" alt="From farm to bite" loading="lazy" />
         </div>
         <div>
           <h2 data-reveal>from farm to bite</h2>
@@ -85,7 +85,7 @@ useGsap(() => {
       <p class="body-copy center">From fresh farms to your hands — every layer matters.</p>
       <div class="cards">
         <article v-for="l in layers" :key="l.name" class="spice-card">
-          <img :src="l.img" :alt="l.name" />
+          <img :src="l.img" :alt="l.name" loading="lazy" />
           <h3>{{ l.name }}</h3>
           <p>{{ l.copy }}</p>
         </article>
