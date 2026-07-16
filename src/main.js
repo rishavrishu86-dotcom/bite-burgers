@@ -5,6 +5,7 @@ import HomeView from './views/HomeView.vue'
 import MenuView from './views/MenuView.vue'
 import SpicesView from './views/SpicesView.vue'
 import ContactView from './views/ContactView.vue'
+import { getLenis } from './composables/useScroll.js'
 import './style.css'
 
 const router = createRouter({
@@ -17,6 +18,9 @@ const router = createRouter({
   ],
   scrollBehavior(to) {
     if (to.hash) return { el: to.hash }
+    // jump Lenis too — a native scroll alone leaves its internal position
+    // (and every ScrollTrigger scrub) stuck at the previous page's scroll
+    getLenis()?.scrollTo(0, { immediate: true, force: true })
     return { top: 0 }
   },
 })

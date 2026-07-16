@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { useGsap, gsap, ScrollTrigger, splitWords, introDelay } from '../composables/useScroll.js'
+import { useGsap, gsap, ScrollTrigger, splitWords, introDelay, intro } from '../composables/useScroll.js'
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin'
 import WaveEdge from '../components/WaveEdge.vue'
 import BlobButton from '../components/BlobButton.vue'
@@ -48,8 +48,9 @@ useGsap(() => {
   }
 
   /* ---------- HERO ---------- */
-  // if the page loads already scrolled (reload mid-page), skip the intro
-  const skipIntro = window.scrollY > window.innerHeight * 0.4
+  // skip the intro only on a true mid-page reload — on route changes the
+  // router hasn't scrolled to top yet, so scrollY here is stale
+  const skipIntro = !intro.done && window.scrollY > window.innerHeight * 0.4
   const heroTl = gsap.timeline({ delay: skipIntro ? 0 : introDelay(1.2) })
   heroTl
     .from(q('.big-text'), { yPercent: 115, duration: 1.1, ease: 'power4.out' })
@@ -68,13 +69,31 @@ useGsap(() => {
     })
   if (skipIntro) heroTl.progress(1)
 
-  // only the burger drifts down on scroll — the headline stays put.
-  // tight scrub so fast flicks can't leave the burger visibly lagging.
-  gsap.to(q('.hero-burger'), {
-    yPercent: 40,
-    ease: 'none',
-    scrollTrigger: { trigger: q('.hero')[0], start: 'top top', end: 'bottom top', scrub: 0.4 },
-  })
+  // on scroll the burger holds its spot on screen (its drift matches the
+  // hero's exit exactly), so the BITE wordmark — layered above it — rises
+  // up and swallows it before the hero's clip edge carries it away.
+  // fromTo pins the start at -50 (the CSS centering translate, which GSAP
+  // absorbs as yPercent), so a stale scroll position on route change can't
+  // render the burger out of place at the top.
+  gsap.fromTo(
+    q('.hero-burger'),
+    { yPercent: -50 },
+    {
+      yPercent: () => {
+        const heroH = q('.hero')[0].offsetHeight
+        const burgerH = Math.max(q('.hero-burger')[0].offsetHeight, 300)
+        return -50 + (heroH / burgerH) * 100
+      },
+      ease: 'none',
+      scrollTrigger: {
+        trigger: q('.hero')[0],
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 0.4,
+        invalidateOnRefresh: true,
+      },
+    }
+  )
 
   /* ---------- section headings pop on scroll ---------- */
   q('[data-pop]').forEach((h) => {
