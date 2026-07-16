@@ -80,9 +80,9 @@ useGsap(() => {
     { yPercent: -50 },
     {
       yPercent: () => {
-        // phones: no scroll drift at all — the burger rides with the hero
-        // (scrub-driven movement on top of native touch scroll reads jittery)
-        if (window.innerWidth <= 820) return -50
+        // phones: just a little downward drift — enough life to feel
+        // parallax without the burger chasing the next section
+        if (window.innerWidth <= 820) return -20
         const heroH = q('.hero')[0].offsetHeight
         const burgerH = Math.max(q('.hero-burger')[0].offsetHeight, 300)
         return -50 + (heroH / burgerH) * 100
@@ -932,13 +932,18 @@ useGsap(() => {
 
 /* ============ mobile ============ */
 @media (max-width: 820px) {
+  /* phones: heading fully readable on top, burger below it */
   .hero-big {
-    top: 38%;
+    top: 29%;
+  }
+
+  .big-text {
+    font-size: 19vw;
   }
 
   .hero-burger {
-    top: 42%;
-    width: min(78vw, 420px);
+    top: 55%;
+    width: min(68vw, 400px);
   }
 
   .sticker-left {
