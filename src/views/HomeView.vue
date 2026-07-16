@@ -80,9 +80,9 @@ useGsap(() => {
     { yPercent: -50 },
     {
       yPercent: () => {
-        // phones: burger is small relative to the screen — a pinned burger
-        // would hover over the notes and next section, so just drift gently
-        if (window.innerWidth <= 820) return 0
+        // phones: no scroll drift at all — the burger rides with the hero
+        // (scrub-driven movement on top of native touch scroll reads jittery)
+        if (window.innerWidth <= 820) return -50
         const heroH = q('.hero')[0].offsetHeight
         const burgerH = Math.max(q('.hero-burger')[0].offsetHeight, 300)
         return -50 + (heroH / burgerH) * 100

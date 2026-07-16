@@ -5,6 +5,11 @@ import { onMounted, onBeforeUnmount } from 'vue'
 
 gsap.registerPlugin(ScrollTrigger)
 
+// phone browsers collapse/expand their URL bar while scrolling, firing
+// resize events — refreshing every ScrollTrigger mid-scroll makes pinned
+// and scrubbed elements visibly jump. Ignore those resizes on touch.
+ScrollTrigger.config({ ignoreMobileResize: true })
+
 let lenis = null
 
 /* intro gating: pages wait for the preloader only on the very first load */
